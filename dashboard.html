@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | RGCET Document E-Request System</title>
+  <meta name="description" content="Student dashboard for RGCET Document E-Request System. View statistics, submit document applications, and track processing status.">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css?v=3">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="dashboard.html" class="nav-brand">
+        <div class="brand-logo-badge">RGCET</div>
+        <div>
+          <span>Document E-Request System</span>
+          <span class="brand-text-sub">Student Portal</span>
+        </div>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="request.html" class="nav-link">Request Document</a>
+        <a href="requests.html" class="nav-link">My Requests</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+
+      <div class="nav-auth-buttons"></div>
+    </div>
+  </header>
+
+  <!-- Main Content: Student Dashboard -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Header Welcome Banner -->
+      <div class="dashboard-header slide-up">
+        <div class="dashboard-title-group">
+          <h1>Welcome, <span id="welcomeName" style="color: #93c5fd;">Student</span> 👋</h1>
+          <p>Register Number: <strong id="studentRegNo">---</strong> | Department: <span id="studentDept">---</span></p>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <a href="request.html" class="btn btn-primary">+ Request New Document</a>
+        </div>
+      </div>
+
+      <!-- Quick Action Navigation Cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem;" class="slide-up delay-1">
+        <a href="request.html" class="card card-hover" style="display: flex; align-items: center; gap: 1.25rem; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); color: white;">
+          <div style="width: 52px; height: 52px; background: rgba(255,255,255,0.2); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">➕</div>
+          <div>
+            <h3 style="color: white; font-size: 1.1rem; margin-bottom: 0.25rem;">Request Document</h3>
+            <p style="color: #cbd5e1; font-size: 0.85rem;">Submit a new application</p>
+          </div>
+        </a>
+
+        <a href="requests.html" class="card card-hover" style="display: flex; align-items: center; gap: 1.25rem;">
+          <div class="stat-icon primary">📋</div>
+          <div>
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">My Requests</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Track application status</p>
+          </div>
+        </a>
+
+        <a href="profile.html" class="card card-hover" style="display: flex; align-items: center; gap: 1.25rem;">
+          <div class="stat-icon approved">👤</div>
+          <div>
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">My Profile</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">View & update personal info</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Counter Metrics Cards -->
+      <h2 style="font-size: 1.35rem; margin-bottom: 1.25rem; color: #ffffff; text-shadow: 0 2px 10px rgba(9, 21, 43, 0.55);" class="slide-up delay-2">Request Statistics</h2>
+      
+      <div class="stats-grid slide-up delay-2">
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Total Requests</div>
+          </div>
+          <div class="stat-icon primary">📂</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-value" id="statPending" style="color: var(--pending-color);">0</div>
+            <div class="stat-label">Pending</div>
+          </div>
+          <div class="stat-icon pending">⏳</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-value" id="statApproved" style="color: var(--approved-color);">0</div>
+            <div class="stat-label">Approved</div>
+          </div>
+          <div class="stat-icon approved">✅</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-value" id="statRejected" style="color: var(--rejected-color);">0</div>
+            <div class="stat-label">Rejected</div>
+          </div>
+          <div class="stat-icon rejected">❌</div>
+        </div>
+      </div>
+
+      <!-- Recent Requests Table -->
+      <div class="slide-up delay-3" style="margin-top: 2rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+          <h2 style="font-size: 1.35rem; color: #ffffff; text-shadow: 0 2px 10px rgba(9, 21, 43, 0.55);">Recent Requests Summary</h2>
+          <a href="requests.html" style="font-weight: 600; font-size: 0.9rem; color: #93c5fd; text-shadow: 0 1px 6px rgba(9, 21, 43, 0.55);">View All →</a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Request ID</th>
+                <th>Document Type</th>
+                <th>Date Submitted</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recentRequestsTable">
+              <!-- Dynamically populated via dashboard.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom" style="border-top: none; padding-top: 0;">
+      &copy; 2026 Rajiv Gandhi College of Engineering and Technology (RGCET). All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js?v=3"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

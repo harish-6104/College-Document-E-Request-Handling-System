@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Requests | RGCET Document E-Request System</title>
+  <meta name="description" content="View and track your submitted document requests for RGCET. Check live approval status and administrative updates.">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css?v=3">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="dashboard.html" class="nav-brand">
+        <div class="brand-logo-badge">RGCET</div>
+        <div>
+          <span>Document E-Request System</span>
+          <span class="brand-text-sub">Student Portal</span>
+        </div>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="request.html" class="nav-link">Request Document</a>
+        <a href="requests.html" class="nav-link active">My Requests</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </nav>
+
+      <div class="nav-auth-buttons"></div>
+    </div>
+  </header>
+
+  <!-- Main Content: My Requests -->
+  <main class="main-content">
+    <div class="container">
+      
+      <div class="dashboard-header slide-up">
+        <div class="dashboard-title-group">
+          <h1>My Document Requests</h1>
+          <p>Track live application status and administrative review progress</p>
+        </div>
+        <a href="request.html" class="btn btn-primary">+ New Request</a>
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div class="card slide-up delay-1" style="margin-bottom: 2rem; padding: 1.25rem;">
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 240px;">
+            <input type="text" id="reqSearchInput" class="form-control" placeholder="🔍 Search by Request ID, Document or Reason...">
+          </div>
+          <div style="width: 200px;">
+            <select id="reqStatusFilter" class="form-control">
+              <option value="ALL">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Request Cards Grid -->
+      <div class="slide-up delay-2" id="myRequestsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
+        <!-- Dynamically rendered via requests.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Request Details Pop-Up Modal -->
+  <div class="modal-overlay" id="studentDetailModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Request Application Details</h3>
+        <button class="modal-close" onclick="closeModal('studentDetailModal')">✕</button>
+      </div>
+      <div class="modal-body" id="studentDetailBody">
+        <!-- Dynamically populated via requests.js -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('studentDetailModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom" style="border-top: none; padding-top: 0;">
+      &copy; 2026 Rajiv Gandhi College of Engineering and Technology (RGCET). All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js?v=3"></script>
+  <script src="js/requests.js"></script>
+</body>
+</html>

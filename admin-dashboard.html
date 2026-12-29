@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Department HOD Dashboard | RGCET Document E-Request System</title>
+  <meta name="description" content="Department Head (HOD) Verification portal for RGCET Document E-Request System. Verify student applications and forward to Principal for final approval.">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css?v=3">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="admin-dashboard.html" class="nav-brand">
+        <div class="brand-logo-badge" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);">HOD</div>
+        <div>
+          <span>Department HOD Portal</span>
+          <span class="brand-text-sub">Rajiv Gandhi College of Engineering & Technology</span>
+        </div>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav class="nav-menu">
+        <a href="admin-dashboard.html" class="nav-link active">HOD Verification</a>
+      </nav>
+
+      <div class="nav-auth-buttons"></div>
+    </div>
+  </header>
+
+  <!-- Main Content: HOD Dashboard -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Header Banner -->
+      <div class="dashboard-header slide-up">
+        <div class="dashboard-title-group">
+          <h1>Department HOD Verification Dashboard 📋</h1>
+          <p>Level 1 Verification: Inspect student records and forward verified requests to the Principal for approval</p>
+        </div>
+      </div>
+
+      <!-- Counter Metrics Cards (HOD Specific) -->
+      <div class="stats-grid slide-up delay-1" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem;">
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-value" id="hodStatTotal">0</div>
+            <div class="stat-label">Total Requests</div>
+          </div>
+          <div class="stat-icon primary">📁</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-value" id="hodStatPending" style="color: var(--pending-color);">0</div>
+            <div class="stat-label">Pending HOD Verification</div>
+          </div>
+          <div class="stat-icon pending">⏳</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-value" id="hodStatForwarded" style="color: var(--primary);">0</div>
+            <div class="stat-label">Forwarded to Principal</div>
+          </div>
+          <div class="stat-icon primary">📤</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-info">
+            <div class="stat-value" id="hodStatRejected" style="color: var(--rejected-color);">0</div>
+            <div class="stat-label">HOD Rejected</div>
+          </div>
+          <div class="stat-icon rejected">❌</div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Toolbar -->
+      <div class="card slide-up delay-2" style="margin-bottom: 2rem; padding: 1.5rem;">
+        <h3 style="font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 1rem;">Filter & Search Student Applications</h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+          <div>
+            <label class="form-label" style="font-size: 0.8rem;">Search (Name / Reg No / ID)</label>
+            <input type="text" id="adminSearchInput" class="form-control" placeholder="🔍 Search student name, reg no, ID...">
+          </div>
+
+          <div>
+            <label class="form-label" style="font-size: 0.8rem;">Department</label>
+            <select id="adminDeptFilter" class="form-control">
+              <option value="ALL">All Departments</option>
+              <option value="Computer Science & Engineering">CSE</option>
+              <option value="Electronics & Communication">ECE</option>
+              <option value="Electrical & Electronics">EEE</option>
+              <option value="Mechanical Engineering">MECH</option>
+              <option value="Civil Engineering">CIVIL</option>
+              <option value="Information Technology">IT</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label" style="font-size: 0.8rem;">Document Type</label>
+            <select id="adminDocFilter" class="form-control">
+              <option value="ALL">All Documents</option>
+              <option value="Marksheet">Marksheet</option>
+              <option value="Provisional Certificate">Provisional Certificate</option>
+              <option value="Consolidated Marksheet">Consolidated Marksheet</option>
+              <option value="Degree Certificate Transcript">Transcript</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label" style="font-size: 0.8rem;">Status</label>
+            <select id="adminStatusFilter" class="form-control">
+              <option value="ALL">All Statuses</option>
+              <option value="Pending HOD Verification">Pending HOD Verification</option>
+              <option value="Forwarded to Principal">Forwarded to Principal</option>
+              <option value="Approved">Approved (Final)</option>
+              <option value="Rejected by HOD">Rejected by HOD</option>
+              <option value="Rejected by Principal">Rejected by Principal</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label" style="font-size: 0.8rem;">Submission Date</label>
+            <input type="date" id="adminDateFilter" class="form-control">
+          </div>
+        </div>
+      </div>
+
+      <!-- Request Table -->
+      <div class="slide-up delay-3">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+          <h2 style="font-size: 1.35rem; color: #ffffff; text-shadow: 0 2px 10px rgba(9, 21, 43, 0.55);">HOD Document Verification Queue</h2>
+        </div>
+
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Student & Reg No</th>
+                <th>Request ID</th>
+                <th>Document & Dept</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="hodRequestsTableBody">
+              <!-- Dynamically populated via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- HOD Forward Modal -->
+  <div class="modal-overlay" id="hodForwardModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="hodForwardModalTitle">Verify & Forward to Principal</h3>
+        <button class="modal-close" onclick="closeModal('hodForwardModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1rem;">Confirm department academic records & fee clearance verification.</p>
+        <div class="form-group">
+          <label for="hodForwardRemarksInput" class="form-label">Internal HOD Remarks (Visible to Principal & Student)</label>
+          <textarea id="hodForwardRemarksInput" class="form-control" placeholder="e.g. Academic records verified by Department HOD. Clearance confirmed."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('hodForwardModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmHODForward()">Verify & Forward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOD Rejection Modal (Mandatory Rejection Reason) -->
+  <div class="modal-overlay" id="hodRejectModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="hodRejectModalTitle" style="color: var(--rejected-color);">Reject Application (Department HOD)</h3>
+        <button class="modal-close" onclick="closeModal('hodRejectModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="hodRejectionReason" class="form-label">Mandatory Rejection Reason <span class="required">*</span></label>
+          <textarea id="hodRejectionReason" class="form-control" placeholder="Specify clear rejection reason (e.g. Department lab dues pending, arrear clearance incomplete)" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="hodRejectRemarks" class="form-label">Additional HOD Remarks (Optional)</label>
+          <input type="text" id="hodRejectRemarks" class="form-control" placeholder="Internal notes for record">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('hodRejectModal')">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmHODReject()">Reject Application</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="hodDetailModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Department Application Details</h3>
+        <button class="modal-close" onclick="closeModal('hodDetailModal')">✕</button>
+      </div>
+      <div class="modal-body" id="hodDetailBody">
+        <!-- Dynamically populated via admin.js -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('hodDetailModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom" style="border-top: none; padding-top: 0;">
+      &copy; 2026 Rajiv Gandhi College of Engineering and Technology (RGCET). All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js?v=3"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

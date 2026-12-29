@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Principal Approval Portal Login | RGCET Document E-Request System</title>
+  <meta name="description" content="Principal Approval Portal Login for RGCET Document E-Request System. Level 2 Executive approval for academic document issuance.">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css?v=3">
+</head>
+<body>
+
+  <!-- Navigation Bar (Clean Principal Specific Header) -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="principal-login.html" class="nav-brand">
+        <div class="brand-logo-badge" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">PRINCIPAL</div>
+        <div>
+          <span>Principal Portal</span>
+          <span class="brand-text-sub">Rajiv Gandhi College of Engineering & Technology</span>
+        </div>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav class="nav-menu" style="gap: 0.75rem;">
+        <a href="index.html" class="btn btn-outline btn-sm">← Home</a>
+        <span class="nav-link active" style="cursor: default;">Principal Portal</span>
+      </nav>
+
+      <div class="nav-auth-buttons"></div>
+    </div>
+  </header>
+
+  <!-- Auth Content: Strictly Principal Focused -->
+  <main class="main-content auth-wrapper">
+    <div class="auth-card slide-up" style="max-width: 520px;">
+      <div class="auth-header">
+        <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%); color: white; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 1rem; box-shadow: var(--shadow-md);">
+          👑
+        </div>
+        <h1>College Principal Login</h1>
+        <p>Level 2 Approval: Executive Final Seal & Issuance Authority</p>
+      </div>
+
+      <!-- Principal Credentials & Role Info Only -->
+      <div style="background: #f8fafc; border: 1px solid var(--border-color); padding: 1.1rem 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
+        👑 <strong>College Principal Sign-In Credentials:</strong><br>
+        Username: <code style="font-weight:700; color:var(--primary); background: #e0e7ff; padding: 2px 6px; border-radius: 4px;">principal</code><br>
+        Password: <code style="font-weight:700; color:var(--primary); background: #e0e7ff; padding: 2px 6px; border-radius: 4px;">principal123</code>
+        <hr style="border: 0; border-top: 1px dashed var(--border-color); margin: 0.75rem 0;">
+        ℹ️ <strong>Principal Level 2 Approval Scope:</strong>
+        <ul style="margin: 0.5rem 0 0 1.2rem; padding: 0; font-size: 0.84rem; color: var(--text-muted);">
+          <li>Review applications verified & forwarded by Department HODs</li>
+          <li>Grant executive approval for printing & official college seal</li>
+          <li>Authorize final document collection or postal delivery dispatch</li>
+        </ul>
+      </div>
+
+      <form id="principalLoginForm">
+        <div class="form-group">
+          <label for="principalUsername" class="form-label">Principal Username <span class="required">*</span></label>
+          <input type="text" id="principalUsername" class="form-control" placeholder="Enter Principal username (e.g. principal)" required>
+        </div>
+
+        <div class="form-group">
+          <label for="principalPassword" class="form-label">Principal Password <span class="required">*</span></label>
+          <input type="password" id="principalPassword" class="form-control" placeholder="Enter Principal password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top: 1rem; background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+          Sign In to Principal Portal
+        </button>
+        <a href="index.html" class="btn btn-outline btn-full" style="margin-top: 0.75rem;">
+          ← Back to Home
+        </a>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="border-top: none; padding-top: 0;">
+      &copy; 2026 Rajiv Gandhi College of Engineering and Technology (RGCET). Principal Approval System.
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js?v=3"></script>
+  <script>
+    document.getElementById('principalLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const user = document.getElementById('principalUsername').value;
+      const pass = document.getElementById('principalPassword').value;
+
+      const result = Auth.loginAdmin(user, pass);
+      if (result.success && result.session.role === 'principal_admin') {
+        showToast(result.message, 'success');
+        setTimeout(() => {
+          window.location.href = 'principal-dashboard.html';
+        }, 1000);
+      } else {
+        showToast('Invalid Principal credentials.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
