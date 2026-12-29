@@ -1,7 +1,7 @@
 # 🎓 RGCET Document E-Request Handling System
 
 <p align="center">
-  <strong>A modern, paperless web portal for requesting, verifying, approving, and tracking academic documents at Rajiv Gandhi College of Engineering and Technology (RGCET), Puducherry.</strong>
+  <strong>A modern, paperless web portal for requesting, verifying, approving, and tracking academic documents at RGCET.</strong>
 </p>
 
 <p align="center">
@@ -24,7 +24,6 @@
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
 - [Database Schema](#-database-schema)
-- [API Endpoints](#-api-endpoints)
 - [Installation & Setup (XAMPP)](#-installation--setup-xampp)
 - [Demo Login Credentials](#-demo-login-credentials)
 - [Security Features](#-security-features)
@@ -196,38 +195,6 @@ Database Name: **`rgcet_erequest`**
 
 ---
 
-## 🔌 API Endpoints
-
-### Authentication (`api/auth.php`)
-| Action | Method | Description |
-| :--- | :---: | :--- |
-| `?action=session` | `GET` | Returns active PHP session |
-| `?action=register` | `POST` | Registers a new student account |
-| `?action=login_student` | `POST` | Authenticates student via Register No & password |
-| `?action=login_admin` | `POST` | Authenticates HOD or Principal account |
-| `?action=update_profile` | `POST` | Updates student email, mobile, or password |
-| `?action=logout` | `POST` | Destroys current session |
-
-### Document Requests (`api/requests.php`)
-| Action | Method | Description |
-| :--- | :---: | :--- |
-| `?action=list` | `GET` | Lists all requests (optional `&regNo=` filter) |
-| `?action=get&id=REQ1001` | `GET` | Fetches single request with timeline |
-| `?action=create` | `POST` | Creates a new document request |
-| `?action=hod_forward` | `POST` | HOD verifies & forwards request to Principal |
-| `?action=hod_reject` | `POST` | HOD rejects request with mandatory reason |
-| `?action=principal_approve` | `POST` | Principal approves request (`Document Ready`) |
-| `?action=principal_reject` | `POST` | Principal rejects request with mandatory reason |
-
-### Notifications (`api/notifications.php`)
-| Action | Method | Description |
-| :--- | :---: | :--- |
-| `?action=list&userId=...` | `GET` | Lists notifications for a student |
-| `?action=unread_count&userId=...` | `GET` | Returns unread notification count |
-| `?action=mark_read` | `POST` | Marks user notifications as read |
-
----
-
 ## 🚀 Installation & Setup (XAMPP)
 
 1. **Clone the repository** into your XAMPP `htdocs` folder:
@@ -291,7 +258,7 @@ Database Name: **`rgcet_erequest`**
 ## 👨‍💻 Author & Repository
 
 - **Repository:** [College-Document-E-Request-Handling-System](https://github.com/harish-6104/College-Document-E-Request-Handling-System)
-- **Institution:** Rajiv Gandhi College of Engineering and Technology (RGCET), Puducherry
+- **Institution:** RGCET
 
 <p align="center">
   If you found this project useful, please consider giving it a ⭐ on GitHub!
